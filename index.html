@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Drum Kit</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="drum-app" aria-label="Drum Kit">
+      <h1 class="title">Drum Kit</h1>
+
+      <section class="pads" aria-label="Tuşlar">
+        <!-- A -->
+        <button class="drum-pad anim--bounce" data-key="A" data-sound="media/kick.wav" style="--color:#ff6b6b" aria-label="Kick (A)">
+          <span class="key">A</span>
+          <span class="name">Kick</span>
+        </button>
+
+        <!-- S -->
+        <button class="drum-pad anim--shake" data-key="S" data-sound="media/snare.wav" style="--color:#ffd166" aria-label="Snare (S)">
+          <span class="key">S</span>
+          <span class="name">Snare</span>
+        </button>
+
+        <!-- D -->
+        <button class="drum-pad anim--pulse" data-key="D" data-sound="media/hihat.wav" style="--color:#06d6a0" aria-label="Hi-Hat Kapalı (D)">
+          <span class="key">D</span>
+          <span class="name">Hi-Hat Kapalı</span>
+        </button>
+
+        <!-- F -->
+        <button class="drum-pad anim--pulse" data-key="F" data-sound="media/openhat.wav" style="--color:#118ab2" aria-label="Hi-Hat Açık (F)">
+          <span class="key">F</span>
+          <span class="name">Hi-Hat Açık</span>
+        </button>
+
+        <!-- G -->
+        <button class="drum-pad anim--flash" data-key="G" data-sound="media/clap.wav" style="--color:#8338ec" aria-label="Clap (G)">
+          <span class="key">G</span>
+          <span class="name">Clap</span>
+        </button>
+
+        <!-- H -->
+        <button class="drum-pad anim--wobble" data-key="H" data-sound="media/tom.wav" style="--color:#ef476f" aria-label="Tom (H)">
+          <span class="key">H</span>
+          <span class="name">Tom</span>
+        </button>
+
+        <!-- J -->
+        <button class="drum-pad anim--flash" data-key="J" data-sound="media/ride.wav" style="--color:#00b4d8" aria-label="Ride (J)">
+          <span class="key">J</span>
+          <span class="name">Ride</span>
+        </button>
+
+        <!-- K -->
+        <button class="drum-pad anim--bounce" data-key="K" data-sound="media/boom.wav" style="--color:#9b5de5" aria-label="Boom (K)">
+          <span class="key">K</span>
+          <span class="name">Boom</span>
+        </button>
+
+        <!-- L -->
+        <button class="drum-pad anim--shake" data-key="L" data-sound="media/tink.wav" style="--color:#f15bb5" aria-label="Tink (L)">
+          <span class="key">L</span>
+          <span class="name">Tink</span>
+        </button>
+      </section>
+
+      <p class="hint">Fare ile tıkla ya da klavyeden A S D F G H J K L tuşlarına bas.</p>
+    </main>
+
+    <script defer src="script.js"></script>
+  </body>
+  </html>
+
+

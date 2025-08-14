@@ -1,0 +1,157 @@
+:root {
+  --bg: #0f1220;
+  --panel: #151932;
+  --text: #e9ecf1;
+  --muted: #a7b0c2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  min-height: 100vh;
+  background: var(--bg) url('media/drum.png') center/contain fixed no-repeat;
+  background-position: center center;
+}
+
+.drum-app {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 16px;
+  width: min(960px, calc(100% - 32px));
+  padding: 14px 12px 10px;
+  background: rgba(21, 25, 50, 0.55);
+  border-radius: 16px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255,255,255,0.04);
+  backdrop-filter: blur(6px) saturate(120%);
+  z-index: 10;
+}
+
+.title {
+  margin: 0 0 18px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-align: center;
+}
+
+.pads {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(72px, 1fr);
+  gap: 8px;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 2px 4px;
+}
+
+.drum-pad {
+  position: relative;
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  height: 72px;
+  border: 0;
+  border-radius: 14px;
+  color: var(--text);
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  cursor: pointer;
+  transition: transform 90ms ease, box-shadow 120ms ease, filter 120ms ease, background 160ms ease;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.35), inset 0 0 0 1px rgba(255,255,255,0.06);
+  outline: none;
+  will-change: transform, box-shadow;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.drum-pad .key {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  opacity: 0.95;
+}
+
+.drum-pad .name {
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.4px;
+}
+
+.drum-pad:hover {
+  filter: brightness(1.08);
+}
+
+.drum-pad:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color), white 18%), 0 10px 20px rgba(0,0,0,0.35), inset 0 0 0 1px rgba(255,255,255,0.06);
+}
+
+/* Aktif haldeyken görsel tepki */
+.drum-pad.active {
+  transform: translateY(1px) scale(0.97);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color), white 10%), 0 4px 10px rgba(0,0,0,0.4), inset 0 0 12px color-mix(in oklab, var(--color), black 14%);
+  background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04));
+}
+
+.hint {
+  margin: 16px 4px 0;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Bonus: Farklı animasyonlar */
+@keyframes bounceOnce {
+  0% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(2px) scale(0.96); }
+  65% { transform: translateY(-1px) scale(1.04); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes shakeOnce {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+  75% { transform: rotate(-1deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes pulseOnce {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--color), transparent 80%); }
+  70% { box-shadow: 0 0 0 14px color-mix(in oklab, var(--color), transparent 98%); }
+  100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--color), transparent 100%); }
+}
+
+@keyframes flashOnce {
+  0%, 100% { filter: brightness(1); }
+  40% { filter: brightness(1.35); }
+}
+
+@keyframes wobbleOnce {
+  0% { transform: skewX(0deg); }
+  30% { transform: skewX(-3deg); }
+  60% { transform: skewX(3deg); }
+  100% { transform: skewX(0deg); }
+}
+
+.drum-pad.active.anim--bounce { animation: bounceOnce 160ms ease; }
+.drum-pad.active.anim--shake { animation: shakeOnce 160ms ease; }
+.drum-pad.active.anim--pulse { animation: pulseOnce 220ms ease; }
+.drum-pad.active.anim--flash { animation: flashOnce 180ms ease; }
+.drum-pad.active.anim--wobble { animation: wobbleOnce 180ms ease; }
+
+/* Küçük ekranlar için */
+@media (max-width: 640px) {
+  .drum-pad { height: 64px; }
+  .drum-pad .key { font-size: 18px; }
+}
+
+
