@@ -2,7 +2,7 @@
 
 Basit HTML, CSS ve JavaScript kullanılarak hazırlanmış interaktif bir Drum Kit.
 
-- [Siteye Gitmek İçin Tıklayınız]()
+- [Siteye Gitmek İçin Tıklayınız](https://ardaatprk.github.io/jsdrumkit/)
 
 ### Özellikler
 
